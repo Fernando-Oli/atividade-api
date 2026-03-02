@@ -1,0 +1,29 @@
+datasource db {
+  provider = "mysql"
+  url      = "mysql://root:123456@localhost:3306/db_api_2026"
+}
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+model Usuario {
+  id         Int      @id @default(autoincrement())
+  nome       String
+  email      String   @unique
+  senha      String
+  id_perfil  Int?     @unique
+  perfil     Perfil?  @relation(fields: [id_perfil], references: [id])
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+
+  @@map("usuarios")
+}
+
+model Perfil {
+  id          Int      @id @default(autoincrement())
+  perfil_nome String
+  usuario     Usuario?
+
+  @@map("perfis")
+}
